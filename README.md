@@ -30,8 +30,10 @@ O app é para maiores de 18 anos e está disponível em português, inglês e es
 - **Conviver com NPCs que mudam.** O Mestre registra os personagens importantes e atualiza o estado e a relação deles com você.
 - **Explorar outros caminhos.** Crie uma linha do tempo a partir de qualquer fala do Mestre, sem apagar a história original.
 - **Ser surpreendido.** Com os Segredos do Mestre ligados, a IA guarda planos e reviravoltas que você não consegue ler.
+- **Conversar com um personagem.** No modo RP com personagem, a IA não é o Mestre: ela interpreta só alguém que você criou. Funciona apenas com a IA local.
 - **Mostrar imagens e documentos ao Mestre.** Anexe um mapa, um retrato ou a ficha em PDF à sua mensagem.
 - **Ouvir a história.** Escolha uma voz para narrar as mensagens.
+- **Escolher a IA de cada campanha.** Uma pode usar o Gemini e outra um programa de IA do seu PC, com vozes diferentes também.
 
 ## Como instalar
 
@@ -62,6 +64,8 @@ Os arquivos ficam em **Assets**, no fim da página da [versão mais nova](https:
 
 Na primeira abertura, o app mostra os termos de uso e oferece um tutorial que passa por cada tela. Você pode revê-lo em **Configurações** ou no botão **?** das telas.
 
+Os termos mudaram na 2.10.0: agora falam da IA local, dos anexos, da proteção de menores e de que nenhum dado de uso é coletado. Quem já usava o app precisa aceitar de novo.
+
 ### 2. Cadastre a sua chave do Gemini
 
 O Mestre usa o Gemini, a IA do Google, com uma chave sua. Criar a chave é grátis.
@@ -79,7 +83,7 @@ Em **Personagens Jogáveis**, toque em **Criar novo personagem jogável**, dê u
 
 ### 4. Comece uma campanha
 
-Toque em **Nova Campanha** e escolha:
+Toque em **Nova Campanha** e escolha **Automática** ou **Manual**. A opção **RP com personagem** é explicada em [IA local no seu PC](#rp-com-personagem).
 
 - **Automática:** descreva o estilo ("terror em uma vila de pescadores", por exemplo) e escolha um personagem ou peça um novo. A IA cria o resto, e você revisa tudo antes de começar. É o jeito mais rápido.
 - **Manual:** dê um nome, escolha o template, escreva as regras do mundo e vincule o personagem. Ligue **IA inicia a conversa com a cena inicial** se quiser que o Mestre comece.
@@ -117,7 +121,7 @@ Se quiser só testar outro caminho, crie uma linha do tempo em vez de editar ou 
 - **Status e inventário:** ligue na configuração da campanha para acompanhar vida, dinheiro, itens e condições pelo ícone de mochila.
 - **Morte do personagem:** se ele morrer, a história fica só para leitura. Para continuar, edite uma mensagem sua de antes da morte ou crie uma linha do tempo a partir de uma fala anterior.
 
-A **engrenagem** no topo do chat abre a configuração da campanha, com regras, Segredos do Mestre, modelo de IA, narrador, travas de segurança, cores e papel de parede.
+A **engrenagem** no topo do chat abre a configuração da campanha, com regras, Segredos do Mestre, IA de texto e de voz, narrador, travas de segurança, cores e papel de parede.
 
 ### NPCs
 
@@ -128,7 +132,7 @@ O Mestre registra sozinho os NPCs importantes, e você pode criar ou editar os s
 Estes ficam em **Configurações**:
 
 - **Sugerir ações após cada resposta do Mestre:** mostra 3 ideias do que fazer, para enviar ou editar.
-- **Modo Autônomo:** depois de um tempo sem você jogar (de 10 a 60 minutos), a IA decide a próxima ação do seu personagem e continua a história. Cada turno usa a sua cota do Gemini.
+- **Modo Autônomo:** depois de um tempo sem você jogar (de 10 a 60 minutos), a IA decide a próxima ação do seu personagem e continua a história. Cada turno usa a sua cota do Gemini, a menos que a campanha use a IA local.
 - **Notificações (Android):** um personagem da sua última campanha chama você de volta quando você passa mais de 1 hora fora.
 
 ## Narração por voz
@@ -144,7 +148,9 @@ Os áudios mais recentes ficam guardados no aparelho. Ouvir um deles de novo nã
 ## IA local no seu PC
 
 > [!WARNING]
-> A IA local chegou na versão 2.9.0 e ainda foi pouco testada. Se algo falhar, desligue a opção: o app volta a usar o Gemini e as vozes de antes.
+> Modelos pequenos às vezes erram a ficha do personagem, como o dinheiro ou os itens. Confira de vez em quando pelo ícone de mochila e corrija se precisar.
+>
+> A geração de texto foi testada com o Ollama. A voz local e os outros programas ainda foram pouco testados. Se algo falhar, desligue a opção: o app volta a usar o Gemini e as vozes de antes.
 
 Você pode trocar o Gemini por um programa de IA que roda no seu computador. O texto e a voz são ligados separadamente. Com o texto local ligado, dá para jogar sem a chave do Gemini. As vozes do Gemini continuam precisando dela.
 
@@ -160,9 +166,38 @@ Outros programas também podem servir, se tiverem uma API compatível com a da O
 4. Escolha o modelo ou a voz e toque em **Testar** ou **Ouvir teste**.
 5. Ligue a chave **Usar IA de texto do PC no lugar do Gemini** ou **Usar voz do PC no lugar do Gemini e do Fish Audio**.
 
-**Para jogar no celular com a IA do PC:** deixe os dois no mesmo Wi-Fi, permita o acesso pela rede local no programa de IA e no firewall do Windows e, no endereço do servidor, troque `127.0.0.1` pelo IP do PC (`192.168.0.10`, por exemplo). Não abra essa porta para a internet.
+**O que muda:** modelos pequenos podem esquecer regras e personagens mais do que o Gemini, e só modelos com visão leem imagens. As travas de segurança do Gemini não existem na IA local. As que você ligar viram apenas um pedido escrito ao modelo. A proibição de conteúdo sexual com menores vai em todos os pedidos e não pode ser desligada.
 
-**O que muda:** modelos pequenos podem esquecer regras e personagens mais do que o Gemini, e só modelos com visão leem imagens. As travas de segurança do Gemini não existem na IA local. As que você ligar viram apenas um pedido escrito ao modelo.
+### No celular, pela rede da casa
+
+1. Deixe o celular e o PC no mesmo Wi-Fi. A rede de visitantes não serve.
+2. No PC, permita o acesso pela rede local no programa de IA e no firewall do Windows.
+3. No Polaris do celular, escolha o programa e toque em **Procurar**: o app procura o PC na rede. Se ele não aparecer, digite o IP do PC (`192.168.0.10:11434`, por exemplo).
+
+Se parar de funcionar, o IP do PC pode ter mudado: toque em **Procurar** de novo. Não abra essa porta para a internet.
+
+### Uma IA para cada campanha
+
+Na engrenagem da campanha, em **IA de geração e narração**, escolha a **IA de texto** e a **IA de voz** só daquela campanha. Dá para usar a IA local em uma e o Gemini em outra. Basta ter escolhido o modelo ou a voz local em **Configurações**, mesmo com a chave desligada. O app nunca troca uma IA pela outra sozinho.
+
+### Se estiver lento
+
+- **Modo leve:** para PCs sem placa de vídeo. O Mestre recebe instruções mais curtas e responde mais rápido. As sugestões de ação ficam desligadas.
+- **Tamanho das respostas do Mestre:** escolha até 80, 150 ou 300 palavras, ou sem limite. O padrão é 150.
+- **Modelo e contexto menores** também deixam tudo mais rápido.
+
+A resposta aparece enquanto é escrita. Quando a conversa enche o contexto, a parte antiga vira um resumo.
+
+### RP com personagem
+
+Neste modo não há Mestre: a IA interpreta só um personagem seu, e você interpreta o outro. Ele funciona apenas com a IA local.
+
+1. Em **Nova Campanha**, escolha **RP com personagem**.
+2. Escolha ou crie o personagem que a IA vai interpretar e informe a idade dele. **O personagem precisa ter 18 anos ou mais.**
+3. Escreva o cenário e a situação inicial.
+4. Decida se **A IA também pode mudar o cenário**. Desligado, só você muda, e ela apenas reage.
+
+Fichas, dados, Segredos do Mestre, registro de NPCs e Modo Autônomo não funcionam neste modo.
 
 ## Backup
 
@@ -190,9 +225,10 @@ As novidades de cada versão estão na página de [versões](https://github.com/
 ## Privacidade
 
 - Campanhas, personagens, NPCs e chaves de API ficam salvos no seu aparelho. Quem faz o Polaris não tem acesso às suas conversas.
-- As mensagens e os anexos vão direto do seu aparelho para o Google, com a sua chave. **Na conta gratuita do Gemini, o Google pode usar esse conteúdo para melhorar os produtos dele, inclusive com leitura por revisores humanos.** Veja os [termos da API do Gemini](https://ai.google.dev/gemini-api/terms).
+- O Polaris não tem servidor próprio e não coleta dados de uso.
+- Nas campanhas com o Gemini, as mensagens e os anexos vão direto do seu aparelho para o Google, com a sua chave. **Na conta gratuita do Gemini, o Google pode usar esse conteúdo para melhorar os produtos dele, inclusive com leitura por revisores humanos.** Veja os [termos da API do Gemini](https://ai.google.dev/gemini-api/terms).
 - Na narração, o texto vai para o Google ou para o Fish Audio, conforme a voz escolhida.
-- Com a IA local, o texto ou a voz que você ligar é gerado no seu PC, sem passar pelo Google nem pelo Fish Audio.
+- Nas campanhas com a IA local, o texto vai direto para o programa no endereço que você configurou. Se a voz for do Gemini ou do Fish Audio, o trecho narrado ainda é enviado a eles: para nada sair, use também a voz local.
 - Para procurar atualizações, o app consulta o GitHub, sem enviar nada das suas conversas.
 
 ## Problemas comuns
@@ -207,7 +243,10 @@ A conta gratuita tem um limite de chamadas por dia, e cada resposta, narração,
 Confira se ela foi copiada inteira, sem espaços. Se for uma chave antiga, crie outra no [Google AI Studio](https://aistudio.google.com/app/apikey), porque o Google passou a bloquear algumas chaves criadas sem restrição.
 
 **A IA local não foi encontrada.**
-Veja se o programa está aberto, com um modelo carregado e o servidor ligado. No celular, confira também o Wi-Fi, o IP do PC e o firewall do Windows.
+Veja se o programa está aberto, com um modelo carregado e o servidor ligado. No celular, confira também se ele está no mesmo Wi-Fi e se o firewall do Windows permite o acesso, e toque em **Procurar** de novo, porque o IP do PC pode ter mudado.
+
+**O Mestre errou o dinheiro ou os itens.**
+Isso acontece às vezes com modelos locais pequenos. Abra o ícone de mochila e corrija a ficha. Se for frequente, tente um modelo maior.
 
 **As imagens sumiram depois de restaurar um backup.**
 O backup não leva imagens. Anexe de novo os retratos e os papéis de parede.
