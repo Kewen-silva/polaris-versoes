@@ -30,7 +30,7 @@ O app é para maiores de 18 anos e está disponível em português, inglês e es
 - **Conviver com NPCs que mudam.** O Mestre registra os personagens importantes e atualiza o estado e a relação deles com você.
 - **Explorar outros caminhos.** Crie uma linha do tempo a partir de qualquer fala do Mestre, sem apagar a história original.
 - **Ser surpreendido.** Com os Segredos do Mestre ligados, a IA guarda planos e reviravoltas que você não consegue ler.
-- **Conversar com um personagem.** No modo RP com personagem, a IA não é o Mestre: ela interpreta só alguém que você criou. Funciona apenas com a IA local.
+- **Conversar com um personagem.** No modo RP com personagem, a IA não é o Mestre: ela interpreta só um NPC seu. Funciona apenas com a IA local.
 - **Mostrar imagens e documentos ao Mestre.** Anexe um mapa, um retrato ou a ficha em PDF à sua mensagem.
 - **Ouvir a história.** Escolha uma voz para narrar as mensagens.
 - **Escolher a IA de cada campanha.** Uma pode usar o Gemini e outra um programa de IA do seu PC, com vozes diferentes também.
@@ -188,16 +188,24 @@ Na engrenagem da campanha, em **IA de geração e narração**, escolha a **IA d
 
 A resposta aparece enquanto é escrita. Quando a conversa enche o contexto, a parte antiga vira um resumo.
 
+### Permitir que a IA pense
+
+Com esta opção, o modelo raciocina antes de cada resposta. Ele pode errar menos, mas a resposta demora mais, principalmente em PCs sem placa de vídeo. O raciocínio não aparece no chat nem fica guardado.
+
+Ela vem desligada e fica na configuração da IA de texto do PC. Só funciona em modelos que sabem pensar, como o Gemma 4: toque em **Testar** para conferir.
+
 ### RP com personagem
 
-Neste modo não há Mestre: a IA interpreta só um personagem seu, e você interpreta o outro. Ele funciona apenas com a IA local.
+Neste modo não há Mestre: a IA interpreta só um NPC, e você interpreta o seu personagem. Ele funciona apenas com a IA local.
 
 1. Em **Nova Campanha**, escolha **RP com personagem**.
-2. Escolha ou crie o personagem que a IA vai interpretar e informe a idade dele. **O personagem precisa ter 18 anos ou mais.**
+2. Escolha o NPC que a IA vai interpretar, desta campanha ou da Biblioteca Geral, ou toque em **Criar NPC da IA**. Informe a idade dele. **O NPC precisa ter 18 anos ou mais.**
 3. Escreva o cenário e a situação inicial.
 4. Decida se **A IA também pode mudar o cenário**. Desligado, só você muda, e ela apenas reage.
 
 Fichas, dados, Segredos do Mestre, registro de NPCs e Modo Autônomo não funcionam neste modo.
+
+**RPs criados na 2.10.0:** são convertidos ao abrir. A ficha do personagem que a IA interpretava é copiada para um NPC da campanha, e o original continua em **Personagens Jogáveis**.
 
 ## Backup
 
